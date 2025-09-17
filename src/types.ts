@@ -9,3 +9,8 @@ export interface InitType {
 export interface GistSettings {
   app_id: string;
 }
+export interface GistEventListener {
+  eventName: string;
+  listener: EventListener;
+  id: string;
+}

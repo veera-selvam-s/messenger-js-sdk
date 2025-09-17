@@ -14,6 +14,7 @@
   - [React](#react)
   - [Angular](#angular)
   - [Vue](#vue)
+  - [Next.js](#nextjs)
   - [Ember](#ember)
 - [Common methods](#methods)
 - [Common Events](#events)
@@ -94,7 +95,7 @@ The package keeps track of any instances needed internally, therefore re-renders
 
 - Simply import the package and call the function on every page that should display the messenger or on a common component used by them.
 
-```javascript
+```vue
 <script setup>
 import Gist from "@gistplatform/messenger-js-sdk";
 Gist({
@@ -105,6 +106,26 @@ Gist({
   created_at: user.createdAt,
 });
 </script>
+```
+
+### Next.js
+
+- Import the package on a needed page that should display the messenger or on a common page / layout used by them.
+
+```javascript
+import Gist from "@gistplatform/messenger-js-sdk";
+```
+
+- Then call the imported function in the component render cycle with the correct parameters.
+
+```javascript
+Gist({
+  app_id: constants.gist_app_id,
+  user_id: user.id,
+  name: user.name,
+  email: user.email,
+  created_at: user.createdAt,
+});
 ```
 
 ### Ember

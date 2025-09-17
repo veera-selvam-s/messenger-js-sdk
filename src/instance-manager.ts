@@ -1,4 +1,5 @@
 const scriptElementId = "_gist_npm_loader";
+const gistInitFlag = "_gist_initialized";
 
 const gistMethods = ['trackPageView', 'identify', 'track', 'setAppId', 'init'];
 
@@ -12,26 +13,33 @@ const gistFactory = function(t: string) {
 };
 
 const addWidgetToPage = function () {
-  var d = document;
+  const d = document;
   if (d.getElementById(scriptElementId)) {
     return;
   }
-  var s = d.createElement("script");
+  const s = d.createElement("script");
   s.type = "text/javascript";
   s.async = true;
   s.id = scriptElementId;
-  s.src = "https://widget-testing.getgist.com";
-  var x = d.getElementsByTagName("head")[0];
+  s.src = "https://widget.getgist.com";
+  const x = d.getElementsByTagName("head")[0];
   x.appendChild(s);
-  s.addEventListener('load', function(e) {}, false);
+  s.addEventListener('load', () => {}, false);
 };
 
 export const init = () => {
-  var w = window as any;
-  w.gist = w.gist || [];
+  const w = window as any;
+  
+  // Check if gist has already been initialized
+  if (w[gistInitFlag]) {
+    console.warn('Gist has already been initialized. Skipping duplicate initialization.');
+    return;
+  }
+  
+  w.gist = w.gist ?? [];
 
-  for (var i = 0; i < gistMethods.length; i++) {
-    var c = gistMethods[i];
+  for (let i = 0; i < gistMethods.length; i++) {
+    const c = gistMethods[i];
     w.gist[c] = gistFactory(c);
   }
 
@@ -42,4 +50,7 @@ export const init = () => {
   }
 
   w.gist.trackPageView();
+  
+  // Mark gist as initialized
+  w[gistInitFlag] = true;
 };

@@ -2,19 +2,55 @@
   "name": "@gistplatform/messenger-js-sdk",
   "version": "0.0.161",
   "description": "Beta - Npm package for Gist Messenger Client SDK",
-  "main": "dist/index.js",
+  "type": "module",
+  "module": "dist/index.js",
   "types": "dist/index.d.ts",
+  "unpkg": "dist/index.umd.js",
+  "jsdelivr": "dist/index.umd.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./umd": {
+      "import": "./dist/index.umd.js",
+      "require": "./dist/index.umd.js"
+    }
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
   "author": "gistplatform",
   "scripts": {
-    "test": "rm -rf ./dist && tsc && jest",
-    "build": "rm -rf ./dist && tsc"
+    "test": "rm -rf ./dist && rollup -c && jest",
+    "build": "rm -rf ./dist && rollup -c",
+    "watch": "nodemon",
+    "setup-dev": "./scripts/dev-setup.sh",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix"
   },
   "license": "MIT",
   "devDependencies": {
+    "@rollup/plugin-node-resolve": "^16.0.1",
+    "@rollup/plugin-terser": "^0.4.4",
+    "@rollup/plugin-typescript": "^12.1.4",
     "@types/jest": "^29.5.12",
     "@types/node": "^20.12.7",
+    "@typescript-eslint/eslint-plugin": "^8.38.0",
+    "@typescript-eslint/parser": "^8.38.0",
+    "eslint": "^9.32.0",
+    "eslint-import-resolver-typescript": "^4.4.4",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-jsdoc": "^52.0.2",
     "jest": "^29.7.0",
+    "jest-environment-jsdom": "^30.0.5",
+    "nodemon": "^3.0.3",
+    "rollup": "^4.45.1",
+    "rollup-plugin-dts": "^6.2.1",
     "ts-jest": "^29.1.2",
+    "tslib": "^2.8.1",
     "typescript": "^5.4.5"
   }
 }

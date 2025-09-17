@@ -1,0 +1,7 @@
+{
+  "watch": ["*.ts", "**/*.ts"],
+  "ext": "ts",
+  "ignore": ["dist/**/*", "node_modules/**/*", "**/*.test.ts", "**/*.spec.ts"],
+  "exec": "npm run build",
+  "delay": "1000"
+} 
